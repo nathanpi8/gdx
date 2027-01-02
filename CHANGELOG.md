@@ -7,7 +7,7 @@ Long context (RTX 3050 8 GB, `--ctx 32768`, context filled to 16k / 28k tokens: 
   generation the buffer is lent to the expert cache, so short-chat speed stays the same at the same cache size.
 - Patch `fa-tile-q8`: on RTX 20/30 GPUs flash attention reads q8_0 KV in place instead of converting it every step. Needs the
   patched server (`gdx setup --source`, or the next prebuilt release). `GOLDI_FA_TILEQ=0` turns it off.
-- `--kv auto` (new default): f16 KV up to `--ctx 16384`, q8_0 above.
+- `--kv auto` (new default): f16 KV up to `--ctx 16384` (32768 on RTX 40 and newer), q8_0 above.
 - `gdx bench --long [N]`: adds a long-context case (time to first token, decode tok/s) to the bench and to `--share`.
 
 ## 0.2.0 - 2027-01-01

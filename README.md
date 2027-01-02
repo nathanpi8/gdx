@@ -124,7 +124,7 @@ AMD and Apple GPUs are not supported. The patch has CUDA kernels only.
 | `--leader NAME\|none` | v2-q5 | The draft head. `none` turns speculative decoding off |
 | `--draft N` | from `gdx tune`, else 1 | Tokens guessed per step. 1 was fastest on the RTX 3050; try 2 on bigger GPUs |
 | `--ctx N` | 4096 | Context length. The KV cache takes VRAM from the expert cache, and speed falls as the context fills. RTX 3050 at `--ctx 32768`: 83 tok/s with an empty context, 65 with 4k tokens in it, 47 with 16k, 38 with 28k |
-| `--kv auto\|f16\|q8` | auto | KV cache type. auto: f16 up to `--ctx 16384`, q8 above (half the KV memory; greedy output changes slightly) |
+| `--kv auto\|f16\|q8` | auto | KV cache type. auto: f16 up to `--ctx 16384` (`32768` on RTX 40 and newer), q8 above (half the KV memory; greedy output changes slightly) |
 | `--cache-mib N` | auto | Expert cache size. Auto = free VRAM minus a reserve. Too big makes the driver spill to system RAM, which is very slow |
 | `--no-pin` | auto | Do not pin the model in RAM. Needed when RAM is small. Slower |
 | `--think` | off | Benchmarks with Qwen3 thinking mode (the server itself always allows it) |
